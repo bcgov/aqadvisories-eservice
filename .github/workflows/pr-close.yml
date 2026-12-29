@@ -14,7 +14,7 @@ permissions: {}
 jobs:
   cleanup:
     name: Cleanup and Image Promotion
-    uses: bcgov/quickstart-openshift-helpers/.github/workflows/.pr-close.yml@a11ad3d1b9288fb40757c4314a62eb86ff227931 # v1.2.1
+    uses: bcgov/actions-openshift/.github/workflows/.pr-close.yml@3005fc32a76ba3751ea3ab29e3fb731cafbeb40e # v1.0.0
     permissions:
       packages: write
     secrets:
@@ -23,7 +23,9 @@ jobs:
       oc_server: ${{ vars.oc_server }}
     with:
       cleanup: label
-      packages: backend frontend
+      packages: |
+        backend
+        frontend
 
   # The helper's label cleanup deletes all,cm,pvc,secret,networkpolicy;
   # PodDisruptionBudgets aren't in "all", so remove them here.
